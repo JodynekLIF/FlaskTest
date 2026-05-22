@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Archiver — Projekt Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">A</div>
+      Archiver
+    </div>
+
+    <div class="crumbs"></div>
+
+    <div class="topbar-actions">
+      <div class="user-menu" id="userMenu">
+        <div class="avatar" id="userAvatar" title="{{ user.name }}" style="background: {{ user.color }}">{{ user.initials }}</div>
+        <div class="dropdown">
+          <div class="dd-head">
+            <div class="name">{{ user.name }}</div>
+            <div class="role">{{ user.role }} · {{ user.email }}</div>
+          </div>
+          <a class="dd-item" href="#">Můj profil</a>
+          <a class="dd-item" href="#">Nastavení</a>
+          <a class="dd-item danger" href="{{ url_for('logout') }}">Odhlásit se</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+
+    <!-- ───────── LEFT: list of items ───────── -->
+    <section class="items">
+
+      <div class="welcome">Vítejte, {{ user.name.split(' ')[0] }}!</div>
+      <div class="items-head">
+        <h1>Seznam <i>položek</i></h1>
+        <div class="count"><b id="cVisible">0</b> položek · <b id="cActive">0</b> aktivní</div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--ink-mute)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="text" placeholder="Filtrovat položky…" />
+          <kbd>⌘K</kbd>
+        </div>
+        <div class="pill-group" role="tablist" id="filterPills">
+          <button class="pill is-active" data-filter="all">Vše</button>
+          <button class="pill" data-filter="open">Otevřené</button>
+          <button class="pill" data-filter="review">Revize</button>
+          <button class="pill" data-filter="done">Hotovo</button>
+        </div>
+      </div>
+
+      <div class="list" id="list">
+        <div class="list-empty" id="listEmpty">Načítám…</div>
+      </div>
+
+      <div class="list-foot">
+        <span>Seřazeno podle&nbsp;<b style="color:var(--ink)">poslední úpravy</b></span>
+        <button class="add" id="addBtn">＋ Nová položka</button>
+      </div>
+    </section>
+
+    <!-- ───────── RIGHT: menu ───────── -->
+    <aside class="menu">
+
+      <div class="menu-section">
+        <div class="menu-label">Sekce projektu</div>
+
+        {% for s in sections %}
+        <div class="menu-item {% if loop.first %}is-active{% endif %}" data-section="{{ s.id }}">
+          <span class="menu-num">{{ "%02d"|format(s.id) }}</span>
+          <span class="menu-name">{{ s.name }}<em>{{ s.subtitle }}</em></span>
+          <span class="menu-meta">{{ counts[s.id] }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+    </aside>
+
+  </div>
+
+  <footer class="sitefoot">
+    <div class="sitefoot-meta">(c)2026 LIF, a.s.</div>
+  </footer>
+</div>
+
+<!-- ───────── New-item dialog ───────── -->
+<dialog id="newDialog" class="dialog">
+  <form method="dialog" id="newForm">
+    <h2>Nová položka</h2>
+    <label>Název <input name="title" required placeholder="Krátký výstižný název" /></label>
+    <label>Popis <input name="sub" placeholder="Doplňující kontext" /></label>
+    <div class="row2">
+      <label>Sekce
+        <select name="section">
+          {% for s in sections %}<option value="{{ s.id }}">{{ s.name }} — {{ s.subtitle }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Stav
+        <select name="status">
+          <option value="open">Otevřená</option>
+          <option value="review">Revize</option>
+          <option value="done">Hotovo</option>
+        </select>
+      </label>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" value="cancel" id="dlgCancel">Zrušit</button>
+      <button type="submit" class="primary">Vytvořit</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

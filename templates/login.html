@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Přihlášení · Archiver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="login-page">
+
+<main class="login-stage">
+  <div class="login-card">
+    <div class="mark">A</div>
+    <h2>Vítejte v <i>Archiveru</i></h2>
+    <div class="sub">Přihlaste se ke svému účtu pro pokračování.</div>
+
+    <form method="post" action="{{ url_for('login', next=request.args.get('next','')) }}" autocomplete="on">
+      <label>Uživatelské jméno
+        <input name="username" type="text" autocomplete="username" placeholder="jodynek" required autofocus />
+      </label>
+      <label>Heslo
+        <input name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+      </label>
+      <button type="submit" class="login-btn">Přihlásit</button>
+      {% if error %}<div class="err">{{ error }}</div>{% endif %}
+    </form>
+
+    <div class="quick">
+      <div class="quick-label">Demo přihlášení</div>
+      <div class="hint">uživatel <b>jodynek</b> · heslo <b>jodynek</b></div>
+    </div>
+  </div>
+
+  <div class="login-foot">(c)2026 LIF, a.s.</div>
+</main>
+
+</body>
+</html>
